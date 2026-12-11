@@ -80,6 +80,12 @@
   </section>
 
   <section class="guide-section">
+    <h2>Amazing Value</h2>
+    <p class="section-desc">Amazing value for money.</p>
+    <div class="card-grid" id="section-amazing_value"></div>
+  </section>
+
+  <section class="guide-section">
     <h2>Worth a Try</h2>
     <p class="section-desc"><!-- TODO(Hamish): description for Worth a Try --> placeholder text</p>
     <div class="card-grid" id="section-worth_a_try"></div>
@@ -89,12 +95,6 @@
     <h2>Gone But Not Forgotten <span style="color: var(--ink-muted); font-size: 0.9rem;">(Discontinued)</span></h2>
     <p class="section-desc">Legends that deserve their roses.</p>
     <div class="card-grid" id="section-gone_but_not_forgotten"></div>
-  </section>
-
-  <section class="guide-section">
-    <h2>Amazing Value</h2>
-    <p class="section-desc">Amazing value for money.</p>
-    <div class="card-grid" id="section-amazing_value"></div>
   </section>
 
   <section class="guide-section">
@@ -132,9 +132,9 @@
 (async function () {
   const SECTIONS = [
     { key: 'top_picks', el: 'section-top_picks' },
+    { key: 'amazing_value', el: 'section-amazing_value' },
     { key: 'worth_a_try', el: 'section-worth_a_try' },
-    { key: 'gone_but_not_forgotten', el: 'section-gone_but_not_forgotten' },
-    { key: 'amazing_value', el: 'section-amazing_value' }
+    { key: 'gone_but_not_forgotten', el: 'section-gone_but_not_forgotten' }
   ];
   const TIER_ORDER = ['Gold', 'Silver', 'Bronze', 'No Star'];
   const TIER_STYLE = {

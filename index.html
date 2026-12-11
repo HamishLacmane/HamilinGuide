@@ -83,27 +83,27 @@
   </section>
 
   <section class="guide-section">
-    <h2>Worth a Try</h2>
-    <p class="section-desc"><!-- TODO(Hamish): description for Worth a Try --> placeholder text</p>
-    <div class="card-grid" id="section-worth_a_try"></div>
-  </section>
-
-  <section class="guide-section">
     <h2>The Gelato Guru's Faves <a class="support-link" href="https://buymeacoffee.com/hamilingui6" target="_blank" rel="noopener">Buy me a gelato ↗</a></h2>
     <p class="section-desc">Word's cannot describe how much Gelato I would eat at these.</p>
     <div class="card-grid" id="section-gelato_guru"></div>
   </section>
 
   <section class="guide-section">
-    <h2>Gone But Not Forgotten <span style="color: var(--ink-muted); font-size: 0.9rem;">(Deprecated)</span></h2>
-    <p class="section-desc">Legends that deserve their roses.</p>
-    <div class="card-grid" id="section-gone_but_not_forgotten"></div>
-  </section>
-
-  <section class="guide-section">
     <h2>Amazing Value</h2>
     <p class="section-desc">Amazing value for money.</p>
     <div class="card-grid" id="section-amazing_value"></div>
+  </section>
+
+  <section class="guide-section">
+    <h2>Worth a Try</h2>
+    <p class="section-desc"><!-- TODO(Hamish): description for Worth a Try --> placeholder text</p>
+    <div class="card-grid" id="section-worth_a_try"></div>
+  </section>
+
+  <section class="guide-section">
+    <h2>Gone But Not Forgotten <span style="color: var(--ink-muted); font-size: 0.9rem;">(Deprecated)</span></h2>
+    <p class="section-desc">Legends that deserve their roses.</p>
+    <div class="card-grid" id="section-gone_but_not_forgotten"></div>
   </section>
 
   <!-- Overrated: hidden on the homepage for now, per Hamish 2026-08-18 —
@@ -151,10 +151,10 @@
 (async function () {
   const SECTIONS = [
     { key: 'top_picks', el: 'section-top_picks' },
-    { key: 'worth_a_try', el: 'section-worth_a_try' },
     { key: 'gelato_guru', el: 'section-gelato_guru' },
-    { key: 'gone_but_not_forgotten', el: 'section-gone_but_not_forgotten' },
     { key: 'amazing_value', el: 'section-amazing_value' },
+    { key: 'worth_a_try', el: 'section-worth_a_try' },
+    { key: 'gone_but_not_forgotten', el: 'section-gone_but_not_forgotten' },
     { key: 'overrated', el: 'section-overrated' }
   ];
   const TIER_ORDER = ['Gold', 'Silver', 'Bronze', 'No Star'];
@@ -211,6 +211,8 @@
   // anything Hamish types.
   function inlineMarkdown(s) {
     return s
+      // [text](/same-site-path) only: relative links on this site, never external URLs.
+      .replace(/\[([^\]]+)\]\((\/[^\s)"']*)\)/g, '<a href="$2">$1</a>')
       .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
       .replace(/(?:^|(?<=\s))\*(\S(?:.*?\S)?)\*(?=\s|$)/g, '<em>$1</em>')
       .replace(/_(.+?)_/g, '<em>$1</em>');
