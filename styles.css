@@ -135,6 +135,8 @@ footer a:hover, footer a:focus-visible { color: var(--ink); border-color: var(--
 }
 .support-link:hover, .support-link:focus-visible { text-decoration: underline; }
 .guide-section h2 .support-link { margin-left: 0.6rem; vertical-align: middle; }
+/* Second outbound link under the first on the About page (EatClub referral, 2026-12-11). */
+.support-link-block { display: block; margin-top: 0.5rem; }
 
 /* ---------- intro text box ---------- */
 .guide-intro {
@@ -470,6 +472,7 @@ footer a:hover, footer a:focus-visible { color: var(--ink); border-color: var(--
 .guide-modal-comment ul:last-child { margin-bottom: 0; }
 .guide-modal-comment strong { font-weight: 700; }
 .guide-modal-comment em { font-style: italic; }
+.guide-modal-comment a { color: var(--accent); text-decoration: underline; }
 .guide-modal-tags { display: flex; gap: 0.35rem; flex-wrap: wrap; margin-bottom: 0.6rem; }
 .guide-modal-tags span {
   font-family: Consolas, monospace;
